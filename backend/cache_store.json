@@ -1,6 +1,6 @@
 {
   "leetcode": {
-    "fetched_at_ts": 1798469131.089601,
+    "fetched_at_ts": 1798470727.0455778,
     "data": {
       "platform": "leetcode",
       "username": "wOQEfpQGef",
@@ -1975,13 +1975,13 @@
         }
       ],
       "data_source": "LeetCode GraphQL Adapter",
-      "last_synced": "2026-12-28T14:45:33.456943+00:00",
+      "last_synced": "2026-12-28T15:12:08.890287+00:00",
       "is_stale": false,
       "error": null
     }
   },
   "takeuforward": {
-    "fetched_at_ts": 1798469131.0933855,
+    "fetched_at_ts": 1798470727.0464327,
     "data": {
       "platform": "takeuforward",
       "username": "aritrax",
@@ -3950,13 +3950,13 @@
         }
       ],
       "data_source": "Take U Forward Public Profile (SSR Data)",
-      "last_synced": "2026-12-28T14:45:32.544773+00:00",
+      "last_synced": "2026-12-28T15:12:08.737606+00:00",
       "is_stale": false,
       "error": null
     }
   },
   "github": {
-    "fetched_at_ts": 1798469131.0882027,
+    "fetched_at_ts": 1798470727.0453243,
     "data": {
       "platform": "github",
       "username": "aritraghorai053",
@@ -5928,7 +5928,7 @@
           "level": 3
         }
       ],
-      "last_synced": "2026-12-28T14:45:33.499454+00:00",
+      "last_synced": "2026-12-28T15:12:08.037302+00:00",
       "is_stale": false,
       "error": null
     }
