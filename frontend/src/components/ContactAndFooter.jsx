@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { ArrowUp, Info, Instagram, Linkedin, Mail, Send } from 'lucide-react'
+import { ArrowUp, Info, Mail, Send } from "lucide-react";
+import { FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { GitHubLogo, LeetCodeLogo, TakeUForwardLogo } from './PlatformIcons'
 
 const SOCIAL_LINKS = [
