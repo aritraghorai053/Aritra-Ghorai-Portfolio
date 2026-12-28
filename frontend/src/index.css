@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 92, 196, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7C5CC4;
+}
+
+.glass-card {
+  @apply bg-[#FFFFFF] dark:bg-[#282538] border border-[#DAD8E5] dark:border-[#393448] shadow-[0_4px_20px_rgba(37,37,54,0.04)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)] transition-all duration-300;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold bg-[#7C5CC4] hover:bg-[#6A4AB2] dark:bg-[#9879D5] dark:hover:bg-[#B9A5E8] text-white dark:text-[#191824] transition-all duration-200 shadow-sm;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold bg-transparent border border-[#7C5CC4] text-[#7C5CC4] hover:bg-[#7C5CC4]/10 dark:border-[#B9A5E8] dark:text-[#B9A5E8] dark:hover:bg-[#B9A5E8]/10 transition-all duration-200;
+}
+
+.text-accent-violet {
+  @apply text-[#7C5CC4] dark:text-[#B9A5E8];
+}
