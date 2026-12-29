@@ -5,8 +5,8 @@ import { GitHubLogo, LeetCodeLogo, TakeUForwardLogo } from './PlatformIcons'
 
 const SOCIAL_LINKS = [
   { name: 'GitHub', href: 'https://github.com/aritraghorai053', icon: GitHubLogo },
-  { name: 'LinkedIn', href: 'https://linkedin.com/in/aritra-ghorai/', icon: Linkedin },
-  { name: 'Instagram', href: 'https://instagram.com/aritra.io', icon: Instagram },
+  { name: 'LinkedIn', href: 'https://linkedin.com/in/aritra-ghorai/', icon: FaLinkedinIn },
+  { name: 'Instagram', href: 'https://instagram.com/aritra.io', icon: FaInstagram },
   { name: 'LeetCode', href: 'https://leetcode.com/u/wOQEfpQGef/', icon: LeetCodeLogo },
   { name: 'Take U Forward', href: 'https://takeuforward.org/profile/aritrax', icon: TakeUForwardLogo },
 ]
@@ -88,7 +88,7 @@ export function ContactAndFooter() {
                   rel="noreferrer"
                   className="flex items-center gap-3 p-3 rounded-xl bg-[#F4F3F8] dark:bg-[#211F30] border border-[#DAD8E5] dark:border-[#393448] hover:border-[#7C5CC4]/60 dark:hover:border-[#B9A5E8]/60 transition-all text-sm text-[#252536] dark:text-[#F5F3FA]"
                 >
-                  <Linkedin className="w-5 h-5 text-[#7C5CC4] dark:text-[#B9A5E8]" />
+                  <FaLinkedinIn className="w-5 h-5 text-[#7C5CC4] dark:text-[#B9A5E8]" />
                   <span>linkedin.com/in/aritra-ghorai/</span>
                 </a>
                 <a
@@ -97,7 +97,7 @@ export function ContactAndFooter() {
                   rel="noreferrer"
                   className="flex items-center gap-3 p-3 rounded-xl bg-[#F4F3F8] dark:bg-[#211F30] border border-[#DAD8E5] dark:border-[#393448] hover:border-[#7C5CC4]/60 dark:hover:border-[#B9A5E8]/60 transition-all text-sm text-[#252536] dark:text-[#F5F3FA]"
                 >
-                  <Instagram className="w-5 h-5 text-[#7C5CC4] dark:text-[#B9A5E8]" />
+                  <FaInstagram className="w-5 h-5 text-[#7C5CC4] dark:text-[#B9A5E8]" />
                   <span>instagram.com/aritra.io</span>
                 </a>
               </div>
