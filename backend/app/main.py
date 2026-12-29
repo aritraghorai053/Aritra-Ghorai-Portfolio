@@ -1,13 +1,15 @@
 from __future__ import annotations
 import asyncio
+import time
 from collections import defaultdict
 from datetime import datetime, timezone
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from .cache import cache
 from .config import settings
-from .models import ActivitySummaryResponse
+from .models import ActivitySummaryResponse, ContactRequest, ContactResponse
+from .services.email_service import send_contact_email
 from .services.github_service import fetch_github_activity
 from .services.leetcode_service import fetch_leetcode_activity
 from .services.takeuforward_service import fetch_takeuforward_activity
@@ -15,16 +17,27 @@ from .services.takeuforward_service import fetch_takeuforward_activity
 app = FastAPI(
     title="Aritra Ghorai Coding Activity API",
     version="1.0.0",
-    description="Real-time coding activity aggregator for GitHub, LeetCode, and Take U Forward.",
+    description="Real-time coding activity aggregator and contact service for Aritra Ghorai's portfolio.",
 )
+
+ALLOWED_ORIGINS = [
+    "https://aritraghorai053.github.io",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Accept"],
 )
+
+# Simple in-memory sliding-window rate limiter (per IP: max 5 contact requests per 10 mins)
+_CONTACT_RATE_WINDOW_SEC = 600
+_CONTACT_RATE_LIMIT = 5
+_contact_ip_hits: dict[str, list[float]] = defaultdict(list)
 
 
 async def _get_all_platforms(force_refresh: bool = False) -> tuple[dict, dict, dict]:
@@ -175,3 +188,50 @@ async def get_summary(refresh: bool = Query(False)):
 @app.post("/api/activity/refresh")
 async def refresh_all():
     return await get_summary(refresh=True)
+
+
+def _get_client_ip(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+@app.post("/api/contact", response_model=ContactResponse)
+async def submit_contact(payload: ContactRequest, request: Request):
+    # Honeypot spam check: bots often fill hidden fields
+    if payload.website:
+        raise HTTPException(status_code=400, detail="Spam submission detected.")
+
+    # Sliding-window rate limit per IP
+    ip = _get_client_ip(request)
+    now = time.time()
+    recent = [t for t in _contact_ip_hits[ip] if (now - t) < _CONTACT_RATE_WINDOW_SEC]
+    if len(recent) >= _CONTACT_RATE_LIMIT:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many messages sent recently. Please wait a few minutes and try again.",
+        )
+    recent.append(now)
+    _contact_ip_hits[ip] = recent
+
+    try:
+        result = await send_contact_email(
+            name=payload.name,
+            email=payload.email,
+            subject=payload.subject,
+            message=payload.message,
+        )
+        email_id = result.get("id") if isinstance(result, dict) else None
+        return ContactResponse(
+            status="success",
+            message="Your message has been delivered successfully. I'll get back to you soon!",
+            id=email_id,
+        )
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Failed to send email via Resend: {exc}",
+        )

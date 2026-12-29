@@ -1,7 +1,10 @@
 import React, { useState } from 'react'
-import { ArrowUp, Info, Mail, Send } from "lucide-react";
-import { FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { ArrowUp, CheckCircle2, Loader2, Mail, Send } from 'lucide-react'
+import { FaInstagram, FaLinkedinIn } from 'react-icons/fa'
 import { GitHubLogo, LeetCodeLogo, TakeUForwardLogo } from './PlatformIcons'
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || 'https://portfoliobackend-bay.vercel.app'
 
 const SOCIAL_LINKS = [
   { name: 'GitHub', href: 'https://github.com/aritraghorai053', icon: GitHubLogo },
@@ -12,37 +15,92 @@ const SOCIAL_LINKS = [
 ]
 
 export function ContactAndFooter() {
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+    website: '', // Honeypot field for spam protection
+  })
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [feedback, setFeedback] = useState(null)
 
   const handleChange = (e) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+    const { name, value } = e.target
+    setForm((prev) => ({ ...prev, [name]: value }))
+    if (feedback) setFeedback(null)
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    if (isSubmitting) return
+
     const name = form.name.trim()
     const email = form.email.trim()
     const subject = form.subject.trim()
     const message = form.message.trim()
 
     if (!name || !email || !subject || !message) {
-      setFeedback({ type: 'error', text: 'Please fill in all fields before submitting.' })
+      setFeedback({ type: 'error', text: 'Please fill in all required fields before submitting.' })
+      return
+    }
+    if (name.length < 2) {
+      setFeedback({ type: 'error', text: 'Please enter your full name (at least 2 characters).' })
       return
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setFeedback({ type: 'error', text: 'Please enter a valid email address.' })
       return
     }
+    if (message.length < 5) {
+      setFeedback({ type: 'error', text: 'Please write a slightly longer message (at least 5 characters).' })
+      return
+    }
 
-    const mailtoBody = `From: ${name} (${email})\n\n${message}`
-    const mailtoUrl = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`
-    window.open(mailtoUrl, '_blank', 'noopener,noreferrer')
+    setIsSubmitting(true)
+    setFeedback(null)
 
-    setFeedback({
-      type: 'info',
-      text: 'Validation passed! No automated email server is configured on this portfolio, so your default email client was opened with your message pre-filled. You can also reach out directly via LinkedIn or GitHub.',
-    })
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          subject,
+          message,
+          website: form.website,
+        }),
+      })
+
+      const data = await res.json().catch(() => ({}))
+
+      if (!res.ok) {
+        const detail =
+          typeof data?.detail === 'string'
+            ? data.detail
+            : Array.isArray(data?.detail)
+              ? data.detail.map((d) => d.msg).join(', ')
+              : `Request failed (HTTP ${res.status})`
+        throw new Error(detail)
+      }
+
+      setFeedback({
+        type: 'success',
+        text: data?.message || 'Your message has been delivered successfully. I will get back to you soon!',
+      })
+      setForm({ name: '', email: '', subject: '', message: '', website: '' })
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        text: err.message || 'Unable to send message right now. Please try again later.',
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const scrollToTop = () => {
@@ -104,34 +162,50 @@ export function ContactAndFooter() {
             </div>
 
             <form onSubmit={handleSubmit} noValidate className="lg:col-span-7 space-y-4">
+              {/* Honeypot field hidden from users */}
+              <input
+                type="text"
+                name="website"
+                value={form.website}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label htmlFor="contact-name" className="text-xs font-semibold text-[#777487] dark:text-[#AAA5BA]">
-                    Name
+                    Full Name
                   </label>
                   <input
                     id="contact-name"
                     name="name"
                     type="text"
+                    required
+                    disabled={isSubmitting}
                     value={form.name}
                     onChange={handleChange}
-                    placeholder="Your name"
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#F4F3F8] dark:bg-[#211F30] border border-[#DAD8E5] dark:border-[#393448] text-[#252536] dark:text-[#F5F3FA] placeholder:text-[#777487]/70 dark:placeholder:text-[#AAA5BA]/60 focus:outline-none focus:border-[#7C5CC4] dark:focus:border-[#B9A5E8] text-sm"
+                    placeholder="Your full name"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F4F3F8] dark:bg-[#211F30] border border-[#DAD8E5] dark:border-[#393448] text-[#252536] dark:text-[#F5F3FA] placeholder:text-[#777487]/70 dark:placeholder:text-[#AAA5BA]/60 focus:outline-none focus:border-[#7C5CC4] dark:focus:border-[#B9A5E8] text-sm disabled:opacity-60"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <label htmlFor="contact-email" className="text-xs font-semibold text-[#777487] dark:text-[#AAA5BA]">
-                    Email
+                    Email Address
                   </label>
                   <input
                     id="contact-email"
                     name="email"
                     type="email"
+                    required
+                    disabled={isSubmitting}
                     value={form.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#F4F3F8] dark:bg-[#211F30] border border-[#DAD8E5] dark:border-[#393448] text-[#252536] dark:text-[#F5F3FA] placeholder:text-[#777487]/70 dark:placeholder:text-[#AAA5BA]/60 focus:outline-none focus:border-[#7C5CC4] dark:focus:border-[#B9A5E8] text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F4F3F8] dark:bg-[#211F30] border border-[#DAD8E5] dark:border-[#393448] text-[#252536] dark:text-[#F5F3FA] placeholder:text-[#777487]/70 dark:placeholder:text-[#AAA5BA]/60 focus:outline-none focus:border-[#7C5CC4] dark:focus:border-[#B9A5E8] text-sm disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -144,10 +218,12 @@ export function ContactAndFooter() {
                   id="contact-subject"
                   name="subject"
                   type="text"
+                  required
+                  disabled={isSubmitting}
                   value={form.subject}
                   onChange={handleChange}
                   placeholder="Project collaboration, question, etc."
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#F4F3F8] dark:bg-[#211F30] border border-[#DAD8E5] dark:border-[#393448] text-[#252536] dark:text-[#F5F3FA] placeholder:text-[#777487]/70 dark:placeholder:text-[#AAA5BA]/60 focus:outline-none focus:border-[#7C5CC4] dark:focus:border-[#B9A5E8] text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#F4F3F8] dark:bg-[#211F30] border border-[#DAD8E5] dark:border-[#393448] text-[#252536] dark:text-[#F5F3FA] placeholder:text-[#777487]/70 dark:placeholder:text-[#AAA5BA]/60 focus:outline-none focus:border-[#7C5CC4] dark:focus:border-[#B9A5E8] text-sm disabled:opacity-60"
                 />
               </div>
 
@@ -159,32 +235,47 @@ export function ContactAndFooter() {
                   id="contact-message"
                   name="message"
                   rows={4}
+                  required
+                  disabled={isSubmitting}
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Write your message here..."
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#F4F3F8] dark:bg-[#211F30] border border-[#DAD8E5] dark:border-[#393448] text-[#252536] dark:text-[#F5F3FA] placeholder:text-[#777487]/70 dark:placeholder:text-[#AAA5BA]/60 focus:outline-none focus:border-[#7C5CC4] dark:focus:border-[#B9A5E8] text-sm resize-y"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#F4F3F8] dark:bg-[#211F30] border border-[#DAD8E5] dark:border-[#393448] text-[#252536] dark:text-[#F5F3FA] placeholder:text-[#777487]/70 dark:placeholder:text-[#AAA5BA]/60 focus:outline-none focus:border-[#7C5CC4] dark:focus:border-[#B9A5E8] text-sm resize-y disabled:opacity-60"
                 />
               </div>
 
               {feedback && (
                 <div
+                  role="status"
                   className={`flex items-start gap-2.5 p-3.5 rounded-xl text-xs border ${
                     feedback.type === 'error'
                       ? 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-300'
-                      : 'bg-[#7C5CC4]/10 dark:bg-[#B9A5E8]/10 border-[#7C5CC4]/30 dark:border-[#B9A5E8]/30 text-[#252536] dark:text-[#F5F3FA]'
+                      : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
                   }`}
                 >
                   {feedback.type === 'error' ? (
                     <Mail className="w-4 h-4 shrink-0 mt-0.5" />
                   ) : (
-                    <Info className="w-4 h-4 text-[#7C5CC4] dark:text-[#B9A5E8] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                   )}
                   <span>{feedback.text}</span>
                 </div>
               )}
 
-              <button type="submit" className="btn-primary text-sm px-6 py-3">
-                <Send className="w-4 h-4" /> Prepare Message
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn-primary text-sm px-6 py-3 disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" /> Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" /> Send Message
+                  </>
+                )}
               </button>
             </form>
           </div>

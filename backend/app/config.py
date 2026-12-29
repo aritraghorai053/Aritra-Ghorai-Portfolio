@@ -13,6 +13,11 @@ class Settings:
     TUF_USERNAME: str = os.getenv("TUF_USERNAME", "aritrax")
     CACHE_TTL_SECONDS: int = int(os.getenv("CACHE_TTL_SECONDS", "300"))
     CACHE_FILE: Path = BASE_DIR / "cache_store.json"
+    RESEND_API_KEY: str = os.getenv("RESEND_API_KEY", "").strip()
+    CONTACT_EMAIL: str = os.getenv("CONTACT_EMAIL", "").strip()
+    RESEND_FROM_EMAIL: str = os.getenv(
+        "RESEND_FROM_EMAIL", "Portfolio Contact <onboarding@resend.dev>"
+    ).strip()
 
 
 settings = Settings()

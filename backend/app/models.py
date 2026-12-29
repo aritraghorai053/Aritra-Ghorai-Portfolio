@@ -1,6 +1,7 @@
 from __future__ import annotations
+import re
 from typing import Any, Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
 
 
 class HeatmapDay(BaseModel):
@@ -162,3 +163,34 @@ class ActivitySummaryResponse(BaseModel):
     monthly_activity: list[MonthlyActivityPoint]
     unified_heatmap: list[UnifiedDayPoint]
     meta: dict[str, Any]
+
+
+EMAIL_REGEX = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+
+
+class ContactRequest(BaseModel):
+    name: str = Field(..., min_length=2, max_length=100)
+    email: str = Field(..., min_length=5, max_length=150)
+    subject: str = Field(..., min_length=2, max_length=150)
+    message: str = Field(..., min_length=5, max_length=3000)
+    website: str = Field(default="", max_length=200)  # Honeypot field
+
+    @field_validator("name", "email", "subject", "message", mode="before")
+    @classmethod
+    def strip_text(cls, v: Any) -> str:
+        if not isinstance(v, str):
+            raise ValueError("Must be a string")
+        return v.strip()
+
+    @field_validator("email")
+    @classmethod
+    def validate_email(cls, v: str) -> str:
+        if not EMAIL_REGEX.match(v):
+            raise ValueError("Invalid email address")
+        return v
+
+
+class ContactResponse(BaseModel):
+    status: str
+    message: str
+    id: Optional[str] = None
