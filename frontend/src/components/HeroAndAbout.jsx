@@ -131,7 +131,7 @@ export function HeroSection() {
 
               <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[340px] lg:h-[340px] rounded-[42%_58%_54%_46%/46%_42%_58%_54%] p-1.5 bg-[#FFFFFF] dark:bg-[#282538] border-2 border-[#B9A5E8] dark:border-[#9879D5]/80 shadow-[0_20px_50px_rgba(124,92,196,0.2)] dark:shadow-[0_20px_50px_rgba(185,165,232,0.14)] overflow-hidden">
                 <img
-                  src="/assets/portfolio image.jpeg"
+                  src={`${import.meta.env.BASE_URL}assets/portfolio%20image.jpeg`}
                   alt="Aritra Ghorai"
                   className="w-full h-full object-cover rounded-[40%_60%_55%_45%/45%_40%_60%_55%]"
                 />
