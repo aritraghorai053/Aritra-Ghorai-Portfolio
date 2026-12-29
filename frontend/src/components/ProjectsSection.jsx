@@ -1,3 +1,4 @@
+
 import React from 'react'
 import { motion } from 'framer-motion'
 import { BarChart3, BrainCircuit, ExternalLink } from 'lucide-react'
@@ -10,12 +11,12 @@ const PROJECTS = [
     category: 'Web Application',
     description:
       'Modern, responsive weather application providing real-time weather conditions, forecasts, weather-based backgrounds, and air quality insights.',
-    image: '/assets/weather_website.jpg',
+    image: `${import.meta.env.BASE_URL}assets/weather_website.jpg`,
     fallbackIcon: null,
     tags: ['HTML', 'CSS', 'JavaScript'],
     githubUrl: 'https://github.com/aritraghorai053/Weather-Website',
     liveUrl: 'https://weather-website-rho-tan.vercel.app/',
-    layout: 'featured', // Wide horizontal editorial card
+    layout: 'featured',
   },
   {
     id: 'restaurant-booking',
@@ -23,11 +24,13 @@ const PROJECTS = [
     category: 'Interactive UI',
     description:
       'Responsive table reservation system where guests can view available tables by capacity, choose booking date and time, and generate a booking ID.',
-    image: '/assets/restaurant_booking.png',
+    image: `${import.meta.env.BASE_URL}assets/restaurant_booking.png`,
     fallbackIcon: null,
     tags: ['HTML', 'CSS', 'JavaScript'],
-    githubUrl: 'https://github.com/aritraghorai053/Resturent-Table-Booking-System-website',
-    liveUrl: 'https://aritraghorai053.github.io/Resturent-Table-Booking-System-website/',
+    githubUrl:
+      'https://github.com/aritraghorai053/Resturent-Table-Booking-System-website',
+    liveUrl:
+      'https://aritraghorai053.github.io/Resturent-Table-Booking-System-website/',
     layout: 'standard',
   },
   {
@@ -36,11 +39,13 @@ const PROJECTS = [
     category: 'FinTech UI',
     description:
       'Interactive banking simulation where users can manage their balance, deposit, withdraw, transfer money, and view transactions dynamically.',
-    image: '/assets/digital_banking.jpg',
+    image: `${import.meta.env.BASE_URL}assets/digital_banking.jpg`,
     fallbackIcon: null,
     tags: ['HTML', 'CSS', 'JavaScript'],
-    githubUrl: 'https://github.com/aritraghorai053/Digital-Banking-Dashboard',
-    liveUrl: 'https://aritraghorai053.github.io/Digital-Banking-Dashboard/',
+    githubUrl:
+      'https://github.com/aritraghorai053/Digital-Banking-Dashboard',
+    liveUrl:
+      'https://aritraghorai053.github.io/Digital-Banking-Dashboard/',
     layout: 'standard',
   },
   {
@@ -49,12 +54,14 @@ const PROJECTS = [
     category: 'Data Analytics',
     description:
       'Python-based analytics dashboard that analyzes student academic performance, generates department-wise statistics, identifies top performers, and visualizes insights.',
-    image: '/assets/student-analyzer.jpg',
+    image: `${import.meta.env.BASE_URL}assets/student-analyzer.jpg`,
     fallbackIcon: BarChart3,
     tags: ['Python', 'Streamlit', 'Pandas', 'NumPy', 'Plotly'],
-    githubUrl: 'https://github.com/aritraghorai053/Student-Analyzer-Dashboard-Using-Python',
-    liveUrl: 'https://student-analyzer-dashboard-using-python-jndm95imjdxzss3784563c.streamlit.app/',
-    layout: 'wide', // Spans 2 columns on desktop
+    githubUrl:
+      'https://github.com/aritraghorai053/Student-Analyzer-Dashboard-Using-Python',
+    liveUrl:
+      'https://student-analyzer-dashboard-using-python-jndm95imjdxzss3784563c.streamlit.app/',
+    layout: 'wide',
   },
   {
     id: 'quiz-app',
@@ -62,11 +69,13 @@ const PROJECTS = [
     category: 'EdTech App',
     description:
       'Java Quiz Application allowing users to test their Java knowledge and view scores, complete with an Admin Panel for managing questions and results.',
-    image: '/assets/quiz_applicaton.jpg',
+    image: `${import.meta.env.BASE_URL}assets/quiz_applicaton.jpg`,
     fallbackIcon: BrainCircuit,
     tags: ['HTML', 'CSS', 'JavaScript'],
-    githubUrl: 'https://github.com/aritraghorai053/Quiz-Applicatiion',
-    liveUrl: 'https://aritraghorai053.github.io/Quiz-Applicatiion/',
+    githubUrl:
+      'https://github.com/aritraghorai053/Quiz-Applicatiion',
+    liveUrl:
+      'https://aritraghorai053.github.io/Quiz-Applicatiion/',
     layout: 'standard',
   },
   {
@@ -75,17 +84,20 @@ const PROJECTS = [
     category: 'Browser Game',
     description:
       'Interactive two-player Tic Tac Toe game (Player O & Player X) featuring automatic winner and draw detection, Reset Game, and New Game controls.',
-    image: '/assets/tic_tac_toe.jpg',
+    image: `${import.meta.env.BASE_URL}assets/tic_tac_toe.jpg`,
     fallbackIcon: null,
     tags: ['HTML', 'CSS', 'JavaScript'],
-    githubUrl: 'https://github.com/aritraghorai053/Tic-Tac-Toe-Game',
-    liveUrl: 'https://aritraghorai053.github.io/Tic-Tac-Toe-Game/',
+    githubUrl:
+      'https://github.com/aritraghorai053/Tic-Tac-Toe-Game',
+    liveUrl:
+      'https://aritraghorai053.github.io/Tic-Tac-Toe-Game/',
     layout: 'standard',
   },
 ]
 
 function ProjectMedia({ project, tall = false }) {
   const FallbackIcon = project.fallbackIcon
+
   return (
     <div
       className={`relative overflow-hidden bg-[#E8E8EF] dark:bg-[#191824] ${
@@ -97,11 +109,16 @@ function ProjectMedia({ project, tall = false }) {
           src={project.image}
           alt={`${project.title} preview`}
           loading="lazy"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none'
+          }}
           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
         />
       ) : (
         <div className="w-full h-full bg-gradient-to-br from-[#B9A5E8]/25 via-[#F4F3F8] to-[#DAD8E5]/50 dark:from-[#393448]/70 dark:via-[#211F30] dark:to-[#191824] flex flex-col items-center justify-center gap-2.5 text-[#7C5CC4] dark:text-[#B9A5E8] p-6">
-          {FallbackIcon && <FallbackIcon className="w-11 h-11 opacity-85" />}
+          {FallbackIcon && (
+            <FallbackIcon className="w-11 h-11 opacity-85" />
+          )}
           <span className="text-xs font-semibold tracking-wide uppercase text-[#777487] dark:text-[#AAA5BA]">
             {project.category}
           </span>
@@ -136,7 +153,8 @@ function ProjectFooter({ project }) {
           rel="noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#252536] dark:text-[#F5F3FA] hover:text-[#7C5CC4] dark:hover:text-[#B9A5E8] transition-colors"
         >
-          <GitHubLogo className="w-4 h-4" /> GitHub
+          <GitHubLogo className="w-4 h-4" />
+          GitHub
         </a>
 
         {project.liveUrl && (
@@ -146,7 +164,8 @@ function ProjectFooter({ project }) {
             rel="noreferrer"
             className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[#7C5CC4] dark:text-[#B9A5E8] hover:underline"
           >
-            Live Demo <ExternalLink className="w-3.5 h-3.5" />
+            Live Demo
+            <ExternalLink className="w-3.5 h-3.5" />
           </a>
         )}
       </div>
@@ -167,15 +186,19 @@ export function ProjectsSection() {
               Selected Work
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold mt-1 text-[#252536] dark:text-[#F5F3FA]">
-              Featured <span className="text-[#7C5CC4] dark:text-[#B9A5E8]">Projects</span>
+              Featured{' '}
+              <span className="text-[#7C5CC4] dark:text-[#B9A5E8]">
+                Projects
+              </span>
             </h2>
           </div>
+
           <p className="text-sm text-[#777487] dark:text-[#AAA5BA] max-w-md">
-            Practical web applications, interactive UIs, and Python analytics dashboards built across my learning journey.
+            Practical web applications, interactive UIs, and Python analytics
+            dashboards built across my learning journey.
           </p>
         </div>
 
-        {/* Editorial 12-column grid with varied card proportions */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
           {PROJECTS.map((project, idx) => {
             if (project.layout === 'featured') {
@@ -191,18 +214,22 @@ export function ProjectsSection() {
                   <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[#DAD8E5] dark:border-[#393448]">
                     <ProjectMedia project={project} tall />
                   </div>
+
                   <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6">
                     <div className="space-y-3">
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-[#7C5CC4] dark:text-[#B9A5E8]">
                         Featured Live Project
                       </span>
+
                       <h3 className="text-2xl font-bold text-[#252536] dark:text-[#F5F3FA]">
                         {project.title}
                       </h3>
+
                       <p className="text-sm sm:text-base text-[#777487] dark:text-[#AAA5BA] leading-relaxed">
                         {project.description}
                       </p>
                     </div>
+
                     <ProjectFooter project={project} />
                   </div>
                 </motion.article>
@@ -226,15 +253,18 @@ export function ProjectsSection() {
                 <div className="border-b border-[#DAD8E5] dark:border-[#393448]">
                   <ProjectMedia project={project} />
                 </div>
+
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
                   <div className="space-y-2">
                     <h3 className="font-bold text-lg text-[#252536] dark:text-[#F5F3FA]">
                       {project.title}
                     </h3>
+
                     <p className="text-sm text-[#777487] dark:text-[#AAA5BA] leading-relaxed">
                       {project.description}
                     </p>
                   </div>
+
                   <ProjectFooter project={project} />
                 </div>
               </motion.article>
